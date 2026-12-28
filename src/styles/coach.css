@@ -1,0 +1,8 @@
+/* Coach tips (src/ui/coach.ts): panel frame + ring come from ui.css (.coach, .coach-hole, .coach-tip). */
+.coach-tip h3{margin:0 0 4px;font-family:var(--f-head);font-weight:700;font-size:18px;line-height:1.15;color:var(--accent)}
+.coach-tip.busy{opacity:0}
+.coach.centred .coach-tip{top:50%;transform:translateY(-50%)}
+.coach.centred .coach-hole{border-width:0}
+.coach-acts{display:flex;align-items:center;gap:4px}
+.coach-skip{height:44px;padding:0 10px;margin:-4px 0 -8px;color:var(--ui-muted);font-weight:800;font-size:13px;background:none;text-decoration:underline;text-underline-offset:3px}
+.coach-skip:active{color:var(--ui-text)}

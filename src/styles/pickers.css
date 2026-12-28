@@ -1,0 +1,73 @@
+/*
+  Shared pickers (src/ui/pickers.ts): the date field + date sheet and the polaroid photo tiles.
+  Same pixel kit as the HUD: every frame is a 9-slice border-image at 1:1 (docs/UI_KIT.md); no CSS radius/border chrome.
+*/
+
+/* ---------- date field (opens the sheet) */
+.dp-wrap{text-align:left}
+.dp-row{display:flex;align-items:center;gap:6px}
+.dp-field{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:66px;padding:0;text-align:left;color:var(--ui-text);
+  border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch}
+.dp-field:active,.dp-field:focus-visible{outline:0;border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.dp-field .px-ico{flex:none;margin:-4px 0 -4px -2px;image-rendering:pixelated}
+.dp-lines{display:flex;flex-direction:column;min-width:0;margin:-6px 0}
+.dp-text{font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-sub{font-size:12px;font-weight:700;color:var(--ui-muted);line-height:1.2}
+.dp-field.empty .dp-text{color:rgba(255,246,236,.55);font-weight:700}
+.dp-field.empty .dp-sub{color:var(--accent)}
+.dp-clear{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;background:url(/ui/frames/round_lav.png) center / 36px 36px no-repeat;image-rendering:pixelated}
+.dp-clear[hidden]{display:none}
+.dp-clear:active{transform:translateY(2px)}
+
+/* ---------- date sheet */
+.date-pick .center-panel{width:min(352px,100%)}
+.dp{display:flex;flex-direction:column;text-align:center}
+.dp-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 48px}
+.dp-head .onb-title{margin:0}
+.dp-x{position:absolute;right:0;top:0;width:44px;padding:0}
+.dp-x .px-ico{margin:-4px}
+.dp .onb-sub{margin:2px 0 8px}
+.dp-readout{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;margin:2px 0 10px;
+  border:solid transparent;border-width:14px;border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.dp-big{font-family:var(--f-head);font-weight:700;font-size:23px;line-height:1.1;margin-top:-6px}
+.dp-rel{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:-6px}
+.dp-wheels{display:grid;grid-template-columns:1fr 1.15fr 1.3fr;gap:8px}
+.dp-col{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.dp-lab{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted)}
+.dp-step{height:44px;padding:0;display:grid;place-items:center;color:var(--ui-text);touch-action:none;
+  border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch}
+.dp-step:active{transform:translateY(2px);border-image:url(/ui/frames/pill_gold.png) 14 16 fill / 14px 16px stretch}
+.dp-step .px-ico{margin:-4px 0;transform:rotate(-90deg)}
+.dp-step.down .px-ico{transform:rotate(90deg)}
+.dp-val{display:grid;place-items:center;min-height:64px;cursor:ns-resize;touch-action:none;outline:0;
+  border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch}
+.dp-val:focus-visible{border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.dp-val b{font-family:var(--f-head);font-weight:700;font-size:26px;line-height:1;margin:-6px -8px}
+.dp-years-lab{margin:12px 0 2px;text-align:left}
+.dp-years{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.dp-years::-webkit-scrollbar{display:none}
+.dp-years .dp-year{flex:none;scroll-snap-align:center;font-size:14px}
+.dp .onb-foot{margin-top:14px}
+@media (max-height:660px){
+  .dp-readout{min-height:60px;margin-bottom:6px}
+  .dp-val{min-height:56px}
+  .dp .onb-sub{display:none}
+}
+
+/* ---------- polaroid photo tiles */
+.pt{text-align:left}
+.pt-grid{list-style:none;margin:0;padding:8px 6px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.pt-grid.one{grid-template-columns:minmax(0,128px)}
+.pt-tile{position:relative;min-width:0;border:solid transparent;border-width:6px 6px 15px 6px;border-image:url(/ui/frames/polaroid.png) 6 6 15 6 fill / 6px 6px 15px 6px stretch;filter:var(--px-shadow)}
+.pt-tile.add{border-image:url(/ui/frames/polaroid_add.png) 6 6 15 6 fill / 6px 6px 15px 6px stretch;filter:none}
+.pt-img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0;background:#3B3656}
+.pt-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;aspect-ratio:1;padding:0;color:#A9A3FF;font-weight:800}
+.pt-add small{font-size:11px;line-height:1.1}
+.pt-add:active{transform:translateY(2px)}
+.pt-add[disabled]{opacity:.5}
+.pt-plus{width:36px;height:36px;display:grid;place-items:center;background:url(/ui/frames/round_lav.png) center / 36px 36px no-repeat;image-rendering:pixelated}
+.pt-x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;padding:0;display:grid;place-items:center;background:url(/ui/frames/round_lav.png) center / 36px 36px no-repeat;image-rendering:pixelated;z-index:1}
+.pt-x:active{transform:translateY(2px)}
+.pt-x[disabled]{opacity:.5}
+.pt-meta{margin:6px 2px 0;font-size:12px;font-weight:700;color:var(--ui-muted)}
+.pt-meta.err{color:#F4A7B9}

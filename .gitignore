@@ -1,0 +1,17 @@
+node_modules/
+.cache/
+.tools/
+.keys/
+dist/
+dist-apk/
+scratch/
+cats-work/
+public/pets/
+public/preview/
+android/app/build/
+android/.gradle/
+*.keystore
+*.pem
+*.kcat
+*.apk
+.env

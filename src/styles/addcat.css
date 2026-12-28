@@ -1,0 +1,13 @@
+.addcat{display:flex;flex-direction:column;text-align:center}
+.addcat-label{font-weight:800;font-size:13px;margin:4px 0}
+.addcat .onb-field input{text-align:center;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+.addcat .onb-field input::placeholder{opacity:.45}
+.addcat-status{min-height:36px;margin:8px 0 0;font-size:13px;line-height:18px;font-weight:700;color:var(--ui-muted)}
+.addcat-status.bad{color:var(--blush)}
+.addcat .btn-row{margin-top:4px}
+.hh-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hh-tools .btn{font-size:13px}
+/* the preview home: the only control is the way to bring your own cat in */
+.redeem{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 28px);display:flex;justify-content:center}
+.redeem .btn{pointer-events:auto;filter:var(--px-shadow)}
+body.previewing .hud,body.previewing #toasts{display:none!important}

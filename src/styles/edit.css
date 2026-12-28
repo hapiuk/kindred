@@ -1,0 +1,134 @@
+/*
+  Build mode (Sims-style furniture editor). Pixel UI kit (docs/UI_KIT.md): 9-slice frames, 1 art px = 1 CSS px, no fractional sprite scaling.
+  The whole normal HUD is hidden while building (child selector, so renamed HUD parts cannot leak through).
+  Layout: top row (Blueprint toggle, Shop, Keepsakes, Sell, Reset), bottom: selection label, build bar (Rotate Store Undo Storage Done), Storage panel slides up above it.
+*/
+.hud[data-mode=edit]>*{display:none!important}
+.edit-ui{display:none;position:absolute;inset:0;z-index:20;pointer-events:none;touch-action:none}
+.edit-ui.active{display:block}
+.edit-ui button{pointer-events:auto}
+.house-tools,.planning .edit-bar,.planning .edit-top,.placing .edit-top,.placing .edit-bar{display:none}
+.planning .house-tools{display:flex;flex-direction:column;gap:0;pointer-events:auto;align-self:stretch;width:100%;max-width:420px;margin:0 auto;padding:0;box-sizing:border-box;filter:var(--px-shadow);
+  border:solid transparent;border-width:19px 22px;border-image:url(/ui/frames/dock.png) 19 22 fill / 19px 22px stretch}
+/* Icon-only planner toolbar: a mode row (Build / Openings / Surfaces, then Erase / Undo / Back) and, above it, the open mode's tools.
+   Built like .edit-bar/.edit-btn: dock frame, frameless buttons that overlap the frame's border (margin -13px: 44px tool in an 18px content row), round_lav disc when selected. */
+.house-tools .tools-row{display:flex;align-items:center;justify-content:center;gap:0}
+.house-tools .tools-row:first-child{margin-top:-13px}
+.house-tools .tools-row:last-child{margin-bottom:-13px}
+.house-tools .tools-sub{flex-wrap:nowrap}
+/* divider between the open mode's tools and the mode row: dock-palette hairline (#554C78 over #1E1B2E), 8px of air in total */
+.house-tools .tools-div{flex:none;height:8px;margin:0 -8px;box-sizing:border-box;border-top:2px solid #554C78;border-bottom:2px solid #1E1B2E;align-self:stretch}
+.house-tools .tool{position:relative;flex:none;width:44px;height:44px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;color:var(--ui-text);background:none;border:0}
+.house-tools .tool .px-ico,.house-tools .tool .roof-dot{position:relative;z-index:1}
+.house-tools .tool:active{transform:translateY(2px)}
+.house-tools .tool:focus-visible{outline:2px solid #FFF6EC;outline-offset:-4px}
+.house-tools .tool.on::before{content:'';position:absolute;top:4px;left:4px;width:36px;height:36px;background:url(/ui/frames/round_lav.png) no-repeat;image-rendering:pixelated}
+.house-tools .tool.locked,.house-tools .tool.dim{opacity:.38}
+/* Next / Finish: the gold button frame, so the way forward is the one bright thing in the bar */
+.house-tools .tool.go::before{content:'';position:absolute;top:6px;left:2px;width:40px;height:32px;box-sizing:border-box;border:solid transparent;border-width:15px 16px;border-image:url(/ui/frames/btn_gold.png) 15 16 fill / 15px 16px stretch}
+/* Decorate (the permanent way back to furnishing once the shell is built): the plain pill frame, so it reads as a button beside Undo yet stays quieter than the gold Next */
+.house-tools .tool.back::before{content:'';position:absolute;top:6px;left:2px;width:40px;height:32px;box-sizing:border-box;border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch}
+.house-tools .tool.back:active::before{border-image:url(/ui/frames/pill_gold.png) 14 16 fill / 14px 16px stretch}
+.house-tools .tool-gap{flex:1;min-width:2px}
+.house-tools .tool-sep{flex:none;width:2px;height:28px;margin:0 7px;background:#554C78;box-shadow:2px 0 0 #1E1B2E}
+.house-tools .roof-dot{display:block;width:22px;height:22px;box-sizing:border-box;border:2px solid #1E1B2E;box-shadow:inset 2px 2px 0 rgba(255,255,255,.28)}
+.starter-plan{width:100%;margin:6px auto;display:flex;justify-content:space-between;gap:8px}
+.shop-item:disabled{filter:grayscale(1);opacity:.64}
+/* Decorate mode's top row (375px: 44px Blueprint+icon pill, icon-only Shop / Keepsakes, Sell when a bought piece is selected, Reset). One row, never wraps. */
+.edit-top{flex-wrap:nowrap}
+@media(max-width:530px){.edit-top .edit-pill{display:none}}
+.edit-top .edit-btn.text{gap:4px;min-width:0}
+.edit-top .edit-btn.text .px-ico{flex:none}
+.edit-top .edit-btn.text.blueprint>:first-child{margin-left:-6px}
+.edit-top .edit-btn.text.blueprint>:last-child{margin-right:-4px}
+.edit-top .edit-btn.text.ico{width:44px}
+.edit-top .edit-btn.text span{position:relative}
+@media(max-height:530px){.planning .edit-bottom{bottom:4px;gap:4px}.house-tools .tool{width:40px;height:40px}.house-tools .tool.on::before{top:2px;left:2px}}
+
+/* ---- top: pill + reset ---- */
+.edit-top{position:absolute;top:calc(var(--sat) + 8px);left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.edit-pill{display:flex;align-items:center;gap:6px;height:44px;padding:0;font-weight:800;font-size:14px;white-space:nowrap;color:var(--ui-text);filter:var(--px-shadow);
+  border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch}
+.edit-pill>:first-child{margin-left:-7px}
+.edit-pill small{font-size:12px;font-weight:700;color:var(--ui-muted);margin-right:-4px}
+.edit-btn.text{flex:none;width:auto;height:44px;margin:0;padding:0;font-size:13px;flex-direction:row;justify-content:center;filter:var(--px-shadow);
+  border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch}
+.edit-btn.text:active{border-image:url(/ui/frames/pill_gold.png) 14 16 fill / 14px 16px stretch;color:var(--ui-ink)}
+
+/* ---- bottom: label + build bar + storage panel ---- */
+.edit-bottom{position:absolute;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 10px);display:flex;flex-direction:column;align-items:center;gap:8px}
+.edit-sel{pointer-events:none;max-width:100%;height:44px;margin:-6px 0 -2px;padding:0;display:flex;align-items:center;gap:6px;box-sizing:border-box;font-weight:800;font-size:13px;color:var(--ui-text);white-space:nowrap;font-family:var(--f-body);filter:var(--px-shadow);
+  border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch}
+.edit-sel.none{color:var(--ui-muted)}
+/* a refused placement / resize: the reason shows in the kit's rose (matches the red ghost ring) */
+.edit-sel.bad{color:#F4A7B9}
+.edit-sel .steps{display:flex;gap:2px;flex:none;margin-left:-4px}
+.edit-sel .msg{overflow:hidden;text-overflow:ellipsis}
+.edit-bar{align-self:stretch;display:flex;gap:0;padding:0;filter:var(--px-shadow);
+  border:solid transparent;border-width:19px 22px;border-image:url(/ui/frames/dock.png) 19 22 fill / 19px 22px stretch}
+.edit-btn{position:relative;flex:1;min-width:44px;height:62px;margin:-6px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;
+  color:var(--ui-text);font-weight:800;font-size:12px;line-height:14px;background:none}
+.edit-btn .px-ico{position:relative;z-index:1}
+.edit-btn span{position:relative;z-index:1}
+.edit-btn:active:not(:disabled){transform:translateY(2px)}
+.edit-btn:disabled{opacity:.38}
+.edit-btn.dim{opacity:.6}
+.edit-btn.flip .px-ico{transform:scaleX(-1)}
+.edit-btn.on span,.edit-btn.done span{color:#E8B65A}
+.edit-btn.on::before,.edit-btn.done::before{content:'';position:absolute;top:6px;left:0;right:0;margin:0 auto;width:36px;height:36px;background:url(/ui/frames/round_lav.png) no-repeat;image-rendering:pixelated}
+.edit-btn.done::before{display:none}
+.edit-btn>.px-ico{margin-top:5px}
+.edit-badge{display:none;position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 4px;z-index:2;font-style:normal;font-size:11px;font-weight:800;line-height:18px;text-align:center;
+  color:var(--ui-ink);background:#E8B65A;box-shadow:0 0 0 2px #1E1B2E}
+.edit-badge.show{display:block}
+
+/* ---- Storage panel: slides up above the bar, never more than ~45% of the screen ---- */
+.edit-storage{position:absolute;left:0;right:0;bottom:100%;margin-bottom:8px;max-height:min(45vh,420px);display:flex;flex-direction:column;filter:var(--px-shadow);
+  transform:translateY(calc(100% + 140px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .2s,visibility 0s .3s}
+.storage-open .edit-storage{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .2s}
+.edit-storage-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-10px -6px 0 4px;flex:none}
+.edit-storage-head b{font-family:var(--f-head);font-weight:700;font-size:20px}
+.edit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 2px 4px;min-height:0}
+.edit-empty{grid-column:1/-1;margin:6px 4px 10px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.35;color:var(--ui-muted)}
+.edit-card{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;color:var(--ui-text);font-weight:800;font-size:12px;
+  border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch}
+.edit-card-ico{display:flex;align-items:center;justify-content:center;height:48px;min-width:48px;margin:-6px 0 -2px}
+.edit-card b{font-size:12px;line-height:14px;text-align:center}
+.edit-place{width:calc(100% + 20px);height:32px;margin:2px -10px -8px;padding:0;font-weight:800;font-size:13px;color:var(--ui-ink);box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  border:solid transparent;border-width:15px 16px;border-image:url(/ui/frames/btn_gold.png) 15 16 fill / 15px 16px stretch}
+.edit-place:active{transform:translateY(2px)}
+/* tap outside the panel closes it */
+.edit-scrim{display:none;position:absolute;inset:0;pointer-events:none}
+.storage-open .edit-scrim{display:block;pointer-events:auto}
+
+/* wide screens: the Storage panel becomes a side panel */
+@media (min-width:700px){
+  .edit-storage{left:auto;right:0;width:320px;max-height:min(60vh,520px)}
+}
+
+/* toasts go to the top while building so they never cover the bar */
+:root[data-editing] #toasts{top:calc(var(--sat) + 62px);bottom:auto;flex-direction:column;height:auto}
+
+@media (max-width:370px){.edit-btn{font-size:11px}.edit-pill{font-size:13px}.edit-pill small{display:none}}
+@media (prefers-reduced-motion:reduce){.edit-ui *{transition:none!important;animation:none!important}}
+
+/* ---- Floors & walls picker (Blueprint > Floor): Floors / Walls text-pill tabs in the planner's tool row, and above the dock ONE
+   scrolling row of real-material swatch cards (card / card_on frames) - short enough that the house stays in view.
+   Positioned against .house-tools (its filter makes it the containing block): full dock width, clear of the status pill. */
+.house-tools .surf-panel{position:absolute;left:-22px;right:-22px;bottom:calc(100% + 72px);display:flex;flex-direction:column;pointer-events:auto;z-index:2}
+.surf-grid{display:grid;grid-auto-flow:column;grid-auto-columns:72px;gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:-6px -6px -6px;padding:2px 2px 6px;touch-action:pan-x;scrollbar-width:none}
+.surf-grid::-webkit-scrollbar{display:none}
+.surf-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;min-width:0;color:var(--ui-text);
+  border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch}
+.surf-card.on{border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.surf-card .px-ico{width:40px;height:40px;margin:-8px 0 0}
+.surf-card b{font-size:11px;font-weight:800;line-height:12px;text-align:center;min-height:24px;margin-bottom:-8px;display:flex;align-items:center}
+.surf-card.on b{color:#F5D48E}
+.surf-card:active{transform:translateY(2px)}
+/* category tabs: pill frames like .edit-btn.text, gold when open */
+.house-tools .surf-tab{flex:none;height:44px;padding:0;margin:0 2px;display:flex;align-items:center;font-weight:800;font-size:13px;color:var(--ui-muted);pointer-events:auto;
+  border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch}
+.house-tools .surf-tab.on{color:var(--ui-ink);border-image:url(/ui/frames/pill_gold.png) 14 16 fill / 14px 16px stretch}
+.house-tools .surf-tab:active{transform:translateY(2px)}
+.house-tools .tool .surf-sw{width:26px;height:26px}
+@media (max-width:360px){.surf-grid{grid-auto-columns:66px;gap:4px}.surf-card b{font-size:10.5px}}

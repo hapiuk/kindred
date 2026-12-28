@@ -1,0 +1,165 @@
+/*
+  First-run onboarding (questions + home choice). Same pixel kit as the HUD: every frame is a 9-slice
+  border-image from public/ui/frames at 1:1 (docs/UI_KIT.md); no CSS radius/border chrome.
+*/
+.scrim.center.onb{padding:10px}
+.onb .center-panel{width:min(372px,100%);padding:6px 6px 8px;max-height:100%}
+.onb .center-panel{display:flex;flex-direction:column}
+.onb .center-panel .panel-body{display:flex;flex-direction:column;flex:1 0 auto}
+.onb-screen{display:flex;flex-direction:column;align-items:stretch;text-align:center;animation:onbIn .28s ease both}
+.onb-screen.back{animation-name:onbBack}
+@keyframes onbIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes onbBack{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.onb-screen{animation:none}}
+
+/* the question card keeps one height from step to step, so the header and Next never jump */
+.age-onboarding .center-panel{min-height:min(588px,100%)}
+.age-onboarding .onb-screen,.age-onboarding .onb-form{flex:1}
+.age-onboarding .onb-foot{margin-top:auto;padding-top:16px}
+
+/* step header: Back · progress pips · Skip */
+.onb-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px;margin:0 0 6px}
+.onb-head>:first-child{justify-self:start}.onb-head>:last-child{justify-self:end}
+.onb-nav{border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch;height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--ui-text);font-weight:800;font-size:13px;white-space:nowrap}
+.onb-nav:active{transform:translateY(2px);border-image:url(/ui/frames/pill_gold.png) 14 16 fill / 14px 16px stretch}
+.onb-nav .px-ico{margin:-4px -4px -4px -8px}
+.onb-nav .flip{transform:scaleX(-1)}
+.onb-nav[hidden]{display:inline-flex;visibility:hidden}
+.onb-dots{display:flex;gap:4px;align-items:center;justify-content:center;padding:0 6px}
+.onb-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* hero: the cat's portrait (per-pet art) or a 48px kit icon */
+.onb-hero{display:flex;justify-content:center;margin:0 0 6px}
+.onb-portrait{position:relative;width:96px;height:96px;border:solid transparent;border-width:14px;border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch;display:block}
+/* portrait.png is the full-body cut-out on transparency: crop to head and shoulders over a soft blush backdrop */
+.onb-portrait .shot{position:absolute;inset:-9px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#FFF6EC 0,#F9D3DB 45%,#F4A7B9 100%)}
+.onb-portrait img{position:absolute;left:50%;top:0;width:205%;height:205%;max-width:none;transform:translate(-50.5%,-17%);object-fit:contain;display:block}
+.onb-portrait.sm{width:72px;height:72px}
+.onb-icon{width:72px;height:72px;border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch;display:grid;place-items:center}
+.onb-icon .px-ico{margin:-14px}
+.onb h2.onb-title{font-family:var(--f-head);font-weight:700;font-size:23px;line-height:1.15;margin:2px 0 6px;color:var(--ui-text)}
+.onb-sub{margin:0 4px 12px;color:var(--ui-muted);font-size:14px;font-weight:600;line-height:1.4}
+.onb-sub b{color:var(--ui-text)}
+
+/* form fields: a card frame around a transparent input */
+.onb-form{display:flex;flex-direction:column;gap:12px;text-align:left;margin:0 2px}
+.onb-label{display:block;font-weight:800;font-size:13px;color:var(--ui-text);margin:0 0 4px 2px}
+.onb-label small{font-weight:700;color:var(--ui-muted);margin-left:4px;font-size:12px}
+.onb-field{display:flex;align-items:center;gap:8px;border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch;min-height:52px}
+.onb-field:focus-within{border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.onb-field input{flex:1;min-width:0;margin:-8px -4px;height:40px;padding:0 2px;border:0;outline:0;background:transparent;color:var(--ui-text);font:inherit;font-size:16px;font-weight:700;color-scheme:dark;-webkit-user-select:text;user-select:text}
+.onb-field input::placeholder{color:rgba(255,246,236,.42);font-weight:600}
+.onb-field input[type=date]{text-align:left}
+.onb-field input[type=date]::-webkit-datetime-edit{padding:0}
+.onb-field input[type=date]::-webkit-calendar-picker-indicator{opacity:.85;cursor:pointer;padding:6px}
+.onb-field input[type=date]:invalid,.onb-field input[type=date].empty{color:rgba(255,246,236,.5)}
+.onb-field .clear{flex:none;width:44px;height:44px;margin:-14px -10px -14px -6px;display:grid;place-items:center}
+.onb-field .clear[hidden]{display:none}
+.onb-field.date{position:relative}
+.onb-field.date .ph{position:absolute;left:2px;top:50%;transform:translateY(-50%);pointer-events:none;color:rgba(255,246,236,.42);font-size:16px;font-weight:600}
+.onb-field.date input.empty{color:transparent}
+.onb-field.date:focus-within input.empty{color:var(--ui-text)}
+.onb-field.date:focus-within .ph,.onb-field.date input:not(.empty)~.ph{display:none}
+.onb-hint{margin:4px 0 0 2px;font-size:12px;font-weight:600;color:var(--ui-muted);line-height:1.35}
+
+/* age stepper */
+.onb-stepper{display:flex;align-items:center;justify-content:center;gap:10px}
+.onb-round{flex:none;width:48px;height:48px;display:grid;place-items:center;background:url(/ui/frames/round_lav.png) center / 36px 36px no-repeat;image-rendering:pixelated;color:var(--ui-ink);font-size:24px;font-weight:800;line-height:1}
+.onb-round:active{transform:translateY(2px)}
+.onb-round[disabled]{opacity:.4}
+.onb-readout{min-width:128px;border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px}
+.onb-readout b{font-family:var(--f-head);font-size:30px;line-height:1;margin-top:-6px}
+.onb-readout small{font-size:12px;font-weight:800;color:var(--ui-muted);margin-bottom:-6px}
+.onb-readout.unset b{font-size:20px;margin-top:-2px}
+.onb-chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.onb-chip{border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch;height:44px;padding:0;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px;color:var(--ui-text)}
+.onb-chip[aria-pressed=true]{border-image:url(/ui/frames/pill_gold.png) 14 16 fill / 14px 16px stretch;color:var(--ui-ink)}
+.onb-chip:active{transform:translateY(2px)}
+
+/* footer buttons */
+.onb-foot{display:flex;gap:8px;margin-top:16px}
+.onb-foot .btn{flex:1;min-width:0;padding:0}
+.onb-foot .btn.primary{flex:1.4}
+.onb .btn[disabled]{opacity:.5;pointer-events:none}
+.onb-status{min-height:18px;margin:8px 2px 0;font-size:12.5px;font-weight:700;color:var(--ui-muted);text-align:center}
+.onb-status:empty{display:none}
+.onb-status.err{color:#F4A7B9}
+.onb-files{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--ui-muted);text-align:left}
+.onb-files li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onb-note{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--ui-muted);line-height:1.3}
+.onb-note .px-ico{flex:none}
+
+/* big option cards (home choice, ready-made homes) */
+.onb-cards{display:flex;flex-direction:column;gap:8px}
+.onb-card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;width:100%;min-height:96px;border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch;color:var(--ui-text);padding:0}
+.onb-card[aria-pressed=true],.onb-card.on{border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.onb-card:active{transform:translateY(2px)}
+.onb-thumb{display:block;width:104px;height:78px;margin:-6px 0 -6px -6px;object-fit:cover;background:#3B3656;box-shadow:0 0 0 2px #1E1B2E,0 0 0 3px rgba(255,246,236,.18)}
+.onb-card-text{display:flex;flex-direction:column;gap:3px;min-width:0;margin:-4px -2px -4px 0}
+.onb-card-title{display:flex;align-items:center;gap:6px;font-family:var(--f-head);font-weight:700;font-size:18px;line-height:1.1}
+.onb-card-title .px-ico{margin:-4px 0}
+.onb-card-desc{font-size:12.5px;font-weight:600;color:var(--ui-muted);line-height:1.35}
+.onb-tag{align-self:flex-start;border:solid transparent;border-width:14px 16px;border-image:url(/ui/frames/pill.png) 14 16 fill / 14px 16px stretch;height:30px;padding:0;margin:0 0 -6px -4px;display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.onb-card .tick{position:absolute;top:-10px;right:-10px;display:none}
+.onb-card[aria-pressed=true] .tick{display:block}
+@media (max-width:340px){
+  .onb-thumb{width:80px;height:60px}
+  .onb-card{gap:8px}
+  .onb h2.onb-title{font-size:21px}
+  .onb-card-title{font-size:16.5px}
+  .onb-portrait{width:84px;height:84px}
+}
+@media (max-height:660px){
+  .onb-portrait{width:72px;height:72px}
+  .onb-sub{margin-bottom:10px}
+  .onb-card{min-height:88px}
+}
+
+/* first-run "Meet" card and the first-memory editor share the kit fields */
+.intro-card .onb-hero{margin-bottom:10px}
+.mem-editor .mem-form textarea{border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch;border-radius:0;background:transparent;color:var(--ui-text);padding:0;min-height:128px;-webkit-user-select:text;user-select:text}
+.mem-editor .mem-form textarea:focus,.mem-editor .mem-form textarea:focus-visible{outline:0;border-image:url(/ui/frames/card_on.png) 14 fill / 14px stretch}
+.mem-editor .mem-form textarea::placeholder{color:rgba(255,246,236,.42)}
+.mem-editor .mem-form label{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ui-text)}
+.mem-editor .mem-photo-row .btn{max-width:100%;white-space:normal;text-align:left;line-height:1.2;height:auto;min-height:44px;font-size:13px}
+.mem-editor .mem-status:empty{display:none}
+.mem-editor .btn-row{margin-top:6px;flex-wrap:nowrap}
+.mem-editor .btn-row .btn{flex:1;min-width:0}
+
+/* reminders: a mock notification so the player sees exactly what they are agreeing to */
+.onb-notif{display:flex;gap:10px;align-items:center;text-align:left;border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch;margin:4px 2px 0;font-size:13px;font-weight:600;line-height:1.35;color:var(--ui-text)}
+.onb-notif .onb-hero{margin:-6px 0 -6px -6px}
+.onb-notif .onb-portrait.sm{width:56px;height:56px}
+.onb-notif b{display:block;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent);text-transform:uppercase;margin-bottom:2px}
+/* unboxing headline: keep it off the gift on narrow phones */
+.unbox-copy h1{font-size:clamp(26px,8.6vw,32px);line-height:1.1}
+
+/* ---- universal first run (Dec 2026): neutral reveal, identity questions, one home list */
+.intro-card.first h1{font-size:clamp(34px,10vw,42px);margin:2px 0 0}
+.intro-card.first .kicker{margin-top:2px}
+.intro-lede{margin:10px 8px 12px;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--ui-muted)}
+.intro-steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:6px;align-self:stretch;text-align:left;
+  border:solid transparent;border-width:14px;border-image:url(/ui/frames/card.png) 14 fill / 14px stretch}
+.intro-steps li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:var(--ui-text);margin:-2px 0}
+.intro-steps .px-ico{flex:none}
+.intro-card.first .btn{align-self:stretch}
+.intro-note{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--ui-muted)}
+.onb-label .onb-count{float:right;font-weight:800;color:var(--accent);font-size:12px;margin:1px 2px 0 0}
+.onb-chips.tags{justify-content:center;margin-top:2px}
+.onb-chips.tags .onb-chip{font-size:12.5px}
+.age-onboarding .onb-form>.onb-status{margin-top:-4px}
+/* home list: the CTA stays in reach however long the list grows (more ready-made homes can be added) */
+.home-choice .onb-foot.sticky{position:sticky;bottom:-8px;margin:12px -6px -8px;padding:10px 6px 8px;background:linear-gradient(rgba(45,38,67,0),#2D2643 14px)}
+.home-choice .onb-card.plot .onb-thumb{filter:saturate(.85)}
+.home-choice .onb-note{margin-top:10px}
+.mem-editor .mem-photo-row{margin-top:4px}
+.mem-editor .mem-photo-lab{display:block;font-weight:800;font-size:13px;color:var(--ui-text);margin:0 0 2px 2px}
+.mem-editor .mem-photo-lab small{font-weight:700;color:var(--ui-muted);margin-left:4px;font-size:12px}
+.home-choice .home-kicker{margin:6px 0 2px}
+.home-choice .onb-title{margin-top:0}
+.home-choice .onb-sub{margin-bottom:10px}
+.home-choice .onb-card{min-height:86px}
+.home-choice .onb-thumb{width:92px;height:69px}
+.home-choice .onb-card-desc{font-size:12px;line-height:1.3}
+.home-choice .onb-cards{gap:6px}
+@media (max-width:340px){.home-choice .onb-thumb{width:76px;height:57px}.home-choice .onb-card-title{font-size:16px}}

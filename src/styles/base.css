@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#1E1B2E;overflow:hidden}
+#app{position:fixed;inset:0}
+#stage{position:absolute;inset:0}
+.loading{position:absolute;inset:0;background:#1E1B2E;color:#E8B65A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:99}

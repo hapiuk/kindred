@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1E1B2E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Kindred</title>
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+      <div id="ui"></div>
+      <div id="modals"></div>
+      <div id="toasts"></div>
+      <div id="loading" class="loading">
+        <svg class="paw-spin" style="overflow:visible" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="currentColor">
+            <ellipse cx="32" cy="42" rx="13" ry="11"/>
+            <ellipse class="toe t1" cx="14" cy="28" rx="6" ry="8" transform="rotate(-20 14 28)"/>
+            <ellipse class="toe t2" cx="25" cy="17" rx="6" ry="8.5" transform="rotate(-6 25 17)"/>
+            <ellipse class="toe t3" cx="39" cy="17" rx="6" ry="8.5" transform="rotate(6 39 17)"/>
+            <ellipse class="toe t4" cx="50" cy="28" rx="6" ry="8" transform="rotate(20 50 28)"/>
+          </g>
+        </svg>
+        <div class="loading-title">Kindred</div>
+        <div class="loading-sub" id="loading-sub">Warming up the sunroom…</div>
+        <div class="loading-bar"><i id="loading-bar"></i></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
